@@ -1,0 +1,103 @@
+// wa-gateway-multi-session-service — REST Client calls.
+// Works with the VS Code REST Client extension and Cursor REST plugins.
+// 1. Start the stack:  cp .env.example .env   (fill secrets)  →  docker compose up --build
+// 2. Set @platformKey below to PROXY_API_KEY from .env.
+// 3. Run "Ensure session", then "Issue tenant token", copy the returned
+//    "token" into @tenantToken, then run the rest in order.
+// Full interactive spec: http://localhost:8080/docs
+
+@base = http://localhost:8080
+@tenantId = dudu_demo
+@platformKey = c4e82dece8474f60ef95db879a3d6ad4cf12d3eb590eb458598a98efc5894f29
+@tenantToken = 9f3db490c387.c0ad72a1904cdee6dd097873aae9832985bbec6c631be9c469bfff2ee5ce1772
+@jid = 5531993852289
+
+### Health (no auth)
+GET {{base}}/v1/health
+
+### Ensure session — maps tenant → gateway session (platform key, idempotent).
+### Re-run after a gateway DB wipe: it recreates the upstream session.
+PUT {{base}}/v1/tenants/{{tenantId}}/session
+Authorization: Bearer {{platformKey}}
+Content-Type: application/json
+
+{
+  "displayName": "Dudu Demo"
+}
+
+### Issue tenant token — returned ONCE, hand to tenant staff out of band (platform key)
+POST {{base}}/v1/tenants/{{tenantId}}/credentials
+Authorization: Bearer {{platformKey}}
+Content-Type: application/json
+
+{
+  "scope": "both"
+}
+
+### Session status — cached + refreshed (tenant token)
+GET {{base}}/v1/tenants/{{tenantId}}/status
+Authorization: Bearer {{tenantToken}}
+
+### Pairing QR payload — a wa.me deep link, open it ON THE PHONE (tenant token).
+### For desktop pairing, use the staff UI (it renders this as a QR image):
+### /ui/tenants/{{tenantId}}?token={{tenantToken}} → scan with the phone camera.
+GET {{base}}/v1/tenants/{{tenantId}}/qr
+Authorization: Bearer {{tenantToken}}
+
+### Start session — emits the QR (tenant token)
+POST {{base}}/v1/tenants/{{tenantId}}/session/start
+Authorization: Bearer {{tenantToken}}
+
+### Stop session — sets desired state PAUSED so the watcher leaves it alone (tenant token)
+POST {{base}}/v1/tenants/{{tenantId}}/session/stop
+Authorization: Bearer {{tenantToken}}
+
+### Restart session (tenant token)
+POST {{base}}/v1/tenants/{{tenantId}}/session/restart
+Authorization: Bearer {{tenantToken}}
+
+### Logout session (tenant token)
+POST {{base}}/v1/tenants/{{tenantId}}/session/logout
+Authorization: Bearer {{tenantToken}}
+
+### Switch phone — logout + start with a 10-min grace window, returns fresh QR (tenant token)
+POST {{base}}/v1/tenants/{{tenantId}}/session/switch-phone
+Authorization: Bearer {{tenantToken}}
+
+### Send text message — body forwarded verbatim to the gateway (tenant token, api/both scope).
+### The jid can be a plain phone number: Brazilian mobiles with the 9th digit
+### are verified and auto-normalized, unknown numbers get a 400 instead of a
+### silent PENDING.
+POST {{base}}/v1/tenants/{{tenantId}}/messages/{{jid}}/send
+Authorization: Bearer {{tenantToken}}
+Content-Type: application/json
+
+{
+  "message": { "text": "Dudu, sua reserva esta confirmada." }
+}
+
+### Send media — multipart field 'file' + optional fields e.g. type/caption (tenant token)
+# Replace /tmp/photo.jpg with a real file path.
+POST {{base}}/v1/tenants/{{tenantId}}/messages/{{jid}}/media
+Authorization: Bearer {{tenantToken}}
+Content-Type: multipart/form-data; boundary=proxyboundary
+
+--proxyboundary
+Content-Disposition: form-data; name="file"; filename="photo.jpg"
+Content-Type: image/jpeg
+
+< /tmp/photo.jpg
+--proxyboundary
+Content-Disposition: form-data; name="type"
+
+image
+--proxyboundary--
+
+### Download media — streams gateway bytes through (tenant token)
+# Replace MESSAGE_ID with an inbound message id.
+GET {{base}}/v1/tenants/{{tenantId}}/media/MESSAGE_ID
+Authorization: Bearer {{tenantToken}}
+
+### Unmap tenant — gateway logout is best-effort unless deleteGatewaySession=true (platform key)
+DELETE {{base}}/v1/tenants/{{tenantId}}?deleteGatewaySession=false
+Authorization: Bearer {{platformKey}}

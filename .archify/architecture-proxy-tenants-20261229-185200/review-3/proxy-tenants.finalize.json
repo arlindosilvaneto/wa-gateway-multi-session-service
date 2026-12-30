@@ -1,0 +1,303 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "architecture",
+  "quality": "showcase",
+  "startedAt": "2026-12-29T19:05:27.891Z",
+  "specification": {
+    "path": "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/architecture-proxy-tenants-20261229-185200/candidate.json",
+    "sha256": "9088c00842430c21513f25bb4c8ccf400fa28217de18cc3afa532283803a596e",
+    "bytes": 4027
+  },
+  "artifact": {
+    "path": "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/architecture-proxy-tenants-20261229-185200/proxy-tenants.html",
+    "sha256": "7bd2c7540ad8f3ed23355aa7fd079a6e99dc9a6079c0bbf8495a7509ed823459",
+    "bytes": 887890
+  },
+  "stages": {
+    "validate": {
+      "status": "fail",
+      "exitCode": 1,
+      "durationMs": null,
+      "command": [
+        "/Users/aisoft/.nvm/versions/node/v24.21.0/bin/node",
+        "/Users/aisoft/.agents/skills/archify/bin/archify.mjs",
+        "deliver",
+        "architecture",
+        "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/architecture-proxy-tenants-20261229-185200/candidate.json",
+        "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/architecture-proxy-tenants-20261229-185200/proxy-tenants.html",
+        "--quality",
+        "showcase",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": false,
+        "command": "deliver",
+        "receiptId": "52939123-b2d1-434e-abb8-7d0001a2bae3",
+        "stage": "render",
+        "type": "architecture",
+        "input": "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/architecture-proxy-tenants-20261229-185200/candidate.json",
+        "output": "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/architecture-proxy-tenants-20261229-185200/proxy-tenants.html",
+        "error": "Architecture layout validation failed:\n- [composition/label-route-clearance] showcase architecture label \"POST inbound event\" on connections[14] \"proxy-api\" -> \"tenant-app\" label \"POST inbound event\" is 0px from connections[5] \"proxy-api\" -> \"tenant-app\" label \"id or error\" segment 1 [497, 344] -> [175, 344] (label rect [231, 341, 119, 22]; minimum 4px) — adjust labelAt, labelDx, labelDy, or labelSegment; otherwise adjust the other relationship route/via/channel.\n- [composition/label-route-clearance] showcase architecture label \"POST inbound event\" on connections[14] \"proxy-api\" -> \"tenant-app\" label \"POST inbound event\" is 0px from connections[15] \"tenant-app\" -> \"proxy-api\" label \"fetch media\" segment 1 [336, 490] -> [336, 289] (label rect [231, 341, 119, 22]; minimum 4px) — adjust labelAt, labelDx, labelDy, or labelSegment; otherwise adjust the other relationship route/via/channel.",
+        "diagnostics": [
+          {
+            "code": "composition/label-route-clearance",
+            "severity": "error",
+            "message": "[composition/label-route-clearance] showcase architecture label \"POST inbound event\" on connections[14] \"proxy-api\" -> \"tenant-app\" label \"POST inbound event\" is 0px from connections[5] \"proxy-api\" -> \"tenant-app\" label \"id or error\" segment 1 [497, 344] -> [175, 344] (label rect [231, 341, 119, 22]; minimum 4px) — adjust labelAt, labelDx, labelDy, or labelSegment; otherwise adjust the other relationship route/via/channel.",
+            "subject": {
+              "diagramType": "architecture",
+              "collection": "connections",
+              "index": 14,
+              "from": "proxy-api",
+              "to": "tenant-app"
+            },
+            "evidence": {
+              "label": "POST inbound event",
+              "otherRelationship": {
+                "diagramType": "architecture",
+                "collection": "connections",
+                "index": 5,
+                "from": "proxy-api",
+                "to": "tenant-app"
+              },
+              "segmentIndex": 1,
+              "clearancePx": 0,
+              "minimumPx": 4,
+              "labelRect": {
+                "relation": {
+                  "from": "proxy-api",
+                  "label": "POST inbound event",
+                  "to": "tenant-app",
+                  "variant": "dashed"
+                },
+                "relationIndex": 14,
+                "label": "POST inbound event",
+                "x": 230.5,
+                "y": 340.5,
+                "width": 119,
+                "height": 22,
+                "lx": 290,
+                "ly": 354.5,
+                "parts": null
+              },
+              "from": [
+                497,
+                344
+              ],
+              "to": [
+                175,
+                344
+              ]
+            },
+            "supportedFixes": [
+              "adjust labelAt, labelDx, labelDy, or labelSegment; otherwise adjust the other relationship route/via/channel"
+            ]
+          },
+          {
+            "code": "composition/label-route-clearance",
+            "severity": "error",
+            "message": "[composition/label-route-clearance] showcase architecture label \"POST inbound event\" on connections[14] \"proxy-api\" -> \"tenant-app\" label \"POST inbound event\" is 0px from connections[15] \"tenant-app\" -> \"proxy-api\" label \"fetch media\" segment 1 [336, 490] -> [336, 289] (label rect [231, 341, 119, 22]; minimum 4px) — adjust labelAt, labelDx, labelDy, or labelSegment; otherwise adjust the other relationship route/via/channel.",
+            "subject": {
+              "diagramType": "architecture",
+              "collection": "connections",
+              "index": 14,
+              "from": "proxy-api",
+              "to": "tenant-app"
+            },
+            "evidence": {
+              "label": "POST inbound event",
+              "otherRelationship": {
+                "diagramType": "architecture",
+                "collection": "connections",
+                "index": 15,
+                "from": "tenant-app",
+                "to": "proxy-api"
+              },
+              "segmentIndex": 1,
+              "clearancePx": 0,
+              "minimumPx": 4,
+              "labelRect": {
+                "relation": {
+                  "from": "proxy-api",
+                  "label": "POST inbound event",
+                  "to": "tenant-app",
+                  "variant": "dashed"
+                },
+                "relationIndex": 14,
+                "label": "POST inbound event",
+                "x": 230.5,
+                "y": 340.5,
+                "width": 119,
+                "height": 22,
+                "lx": 290,
+                "ly": 354.5,
+                "parts": null
+              },
+              "from": [
+                336,
+                490
+              ],
+              "to": [
+                336,
+                289
+              ]
+            },
+            "supportedFixes": [
+              "adjust labelAt, labelDx, labelDy, or labelSegment; otherwise adjust the other relationship route/via/channel"
+            ]
+          }
+        ],
+        "provenance": "failed",
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      },
+      "execution": "embedded-in-deliver"
+    },
+    "deliver": {
+      "status": "not-run",
+      "execution": "blocked-by-validate"
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "diagnostics": [
+    {
+      "code": "composition/label-route-clearance",
+      "severity": "error",
+      "message": "[composition/label-route-clearance] showcase architecture label \"POST inbound event\" on connections[14] \"proxy-api\" -> \"tenant-app\" label \"POST inbound event\" is 0px from connections[5] \"proxy-api\" -> \"tenant-app\" label \"id or error\" segment 1 [497, 344] -> [175, 344] (label rect [231, 341, 119, 22]; minimum 4px) — adjust labelAt, labelDx, labelDy, or labelSegment; otherwise adjust the other relationship route/via/channel.",
+      "subject": {
+        "diagramType": "architecture",
+        "collection": "connections",
+        "index": 14,
+        "from": "proxy-api",
+        "to": "tenant-app"
+      },
+      "evidence": {
+        "label": "POST inbound event",
+        "otherRelationship": {
+          "diagramType": "architecture",
+          "collection": "connections",
+          "index": 5,
+          "from": "proxy-api",
+          "to": "tenant-app"
+        },
+        "segmentIndex": 1,
+        "clearancePx": 0,
+        "minimumPx": 4,
+        "labelRect": {
+          "relation": {
+            "from": "proxy-api",
+            "label": "POST inbound event",
+            "to": "tenant-app",
+            "variant": "dashed"
+          },
+          "relationIndex": 14,
+          "label": "POST inbound event",
+          "x": 230.5,
+          "y": 340.5,
+          "width": 119,
+          "height": 22,
+          "lx": 290,
+          "ly": 354.5,
+          "parts": null
+        },
+        "from": [
+          497,
+          344
+        ],
+        "to": [
+          175,
+          344
+        ]
+      },
+      "supportedFixes": [
+        "adjust labelAt, labelDx, labelDy, or labelSegment; otherwise adjust the other relationship route/via/channel"
+      ]
+    },
+    {
+      "code": "composition/label-route-clearance",
+      "severity": "error",
+      "message": "[composition/label-route-clearance] showcase architecture label \"POST inbound event\" on connections[14] \"proxy-api\" -> \"tenant-app\" label \"POST inbound event\" is 0px from connections[15] \"tenant-app\" -> \"proxy-api\" label \"fetch media\" segment 1 [336, 490] -> [336, 289] (label rect [231, 341, 119, 22]; minimum 4px) — adjust labelAt, labelDx, labelDy, or labelSegment; otherwise adjust the other relationship route/via/channel.",
+      "subject": {
+        "diagramType": "architecture",
+        "collection": "connections",
+        "index": 14,
+        "from": "proxy-api",
+        "to": "tenant-app"
+      },
+      "evidence": {
+        "label": "POST inbound event",
+        "otherRelationship": {
+          "diagramType": "architecture",
+          "collection": "connections",
+          "index": 15,
+          "from": "tenant-app",
+          "to": "proxy-api"
+        },
+        "segmentIndex": 1,
+        "clearancePx": 0,
+        "minimumPx": 4,
+        "labelRect": {
+          "relation": {
+            "from": "proxy-api",
+            "label": "POST inbound event",
+            "to": "tenant-app",
+            "variant": "dashed"
+          },
+          "relationIndex": 14,
+          "label": "POST inbound event",
+          "x": 230.5,
+          "y": 340.5,
+          "width": 119,
+          "height": 22,
+          "lx": 290,
+          "ly": 354.5,
+          "parts": null
+        },
+        "from": [
+          336,
+          490
+        ],
+        "to": [
+          336,
+          289
+        ]
+      },
+      "supportedFixes": [
+        "adjust labelAt, labelDx, labelDy, or labelSegment; otherwise adjust the other relationship route/via/channel"
+      ]
+    }
+  ],
+  "evidence": {
+    "receipt": "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/architecture-proxy-tenants-20261229-185200/review-3/proxy-tenants.finalize.json",
+    "summaryReceipt": "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/architecture-proxy-tenants-20261229-185200/review-3/proxy-tenants.finalize-summary.json"
+  },
+  "visualReview": "not-requested",
+  "failedStage": "validate",
+  "finishedAt": "2026-12-29T19:05:28.493Z",
+  "durationMs": 601,
+  "update": {
+    "status": "current",
+    "installedVersion": "3.5.0",
+    "availableVersion": "3.5.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-29T18:50:26.051Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  }
+}

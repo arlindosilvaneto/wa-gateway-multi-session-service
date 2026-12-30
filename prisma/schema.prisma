@@ -1,0 +1,60 @@
+// Prisma + SQLite now; Postgres later without code changes.
+// Keep all column types provider-neutral (no native SQLite/Postgres types).
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// 1:1 tenant -> gateway session at launch (sessionId unique enforces it).
+// v2 multi-session adds a `slot` column; no second table.
+// notifyUrl receives watcher DOWN/NEEDS_ATTENTION posts so tenant staff
+// re-scan their own QR; the platform never scans for a tenant.
+model TenantSession {
+  tenantId    String         @id @map("tenant_id")
+  sessionId   String         @unique @map("session_id")
+  displayName String?        @map("display_name")
+  status      String         @default("UNKNOWN")
+  desiredState String        @default("ACTIVE") @map("desired_state") // ACTIVE | PAUSED
+  graceUntil  DateTime?      @map("grace_until")
+  webhookSecret String?      @map("webhook_secret")
+  notifyUrl   String?        @map("notify_url")
+  inboundUrl  String?        @map("inbound_url")
+  lastSeenAt  DateTime?      @map("last_seen_at")
+  createdAt   DateTime       @default(now()) @map("created_at")
+  updatedAt   DateTime       @updatedAt @map("updated_at")
+  events      SessionEvent[]
+  credentials TenantCredential[]
+
+  @@map("tenant_session")
+}
+
+// Append-only ops log: restarts, state changes, notify deliveries.
+model SessionEvent {
+  id        String        @id @default(cuid())
+  tenantId  String        @map("tenant_id")
+  tenant    TenantSession @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  kind      String
+  detail    String?
+  createdAt DateTime      @default(now()) @map("created_at")
+
+  @@index([tenantId, createdAt])
+  @@map("session_event")
+}
+
+// Per-tenant bearer tokens (stored hashed). Scope is `ui`, `api`, or `both`.
+// Tenant staff use these for their pairing page and the tenant app's calls.
+model TenantCredential {
+  id        String        @id @default(cuid())
+  tenantId  String        @map("tenant_id")
+  tenant    TenantSession @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+  keyHash   String        @map("key_hash")
+  scope     String        @default("both")
+  createdAt DateTime      @default(now()) @map("created_at")
+
+  @@index([tenantId])
+  @@map("tenant_credential")
+}

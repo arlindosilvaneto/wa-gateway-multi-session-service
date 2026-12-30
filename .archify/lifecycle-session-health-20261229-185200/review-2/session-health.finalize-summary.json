@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "lifecycle",
+  "quality": "showcase",
+  "specification": {
+    "path": "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/lifecycle-session-health-20261229-185200/candidate.json",
+    "sha256": "ce147f423b4aa560ef32d6009cb8d41ffaea166d8701f9a04c3b228d727dd98c",
+    "bytes": 2902
+  },
+  "artifact": {
+    "path": "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/lifecycle-session-health-20261229-185200/session-health.html",
+    "sha256": "ab6b984b681633948a8d29ec6d290207c5387444750fe629d1729e332ec5dd80",
+    "bytes": 865951
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/lifecycle-session-health-20261229-185200/review-2/session-health.finalize.json",
+    "summaryReceipt": "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/lifecycle-session-health-20261229-185200/review-2/session-health.finalize-summary.json",
+    "browserCheckReceipt": "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/lifecycle-session-health-20261229-185200/review-2/session-health.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.5.0",
+    "availableVersion": "3.5.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-29T18:50:26.051Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 1604,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  },
+  "visualReviewRecommendation": {
+    "action": "inspect-route-readability",
+    "signals": {
+      "routesOverSuggestedBends": 1,
+      "routesOverSuggestedStretch": 3
+    },
+    "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
+    "affectedRoutes": {
+      "crossings": [],
+      "detours": [
+        {
+          "relationship": {
+            "from": "dropped",
+            "to": "restarting",
+            "label": "restart",
+            "collectionIndex": 5,
+            "artifactIndex": 6
+          },
+          "bends": 2,
+          "stretch": 1.562
+        },
+        {
+          "relationship": {
+            "from": "restarting",
+            "to": "needs_attention",
+            "label": "notify tenant",
+            "collectionIndex": 8,
+            "artifactIndex": 9
+          },
+          "bends": 2,
+          "stretch": 1.562
+        },
+        {
+          "relationship": {
+            "from": "connected",
+            "to": "logged_out",
+            "label": "logout",
+            "collectionIndex": 10,
+            "artifactIndex": 11
+          },
+          "bends": 4,
+          "stretch": 1.533
+        }
+      ],
+      "truncated": false
+    },
+    "repair": "Advisory only: this mode places or routes these relationships itself. Report them; do not remove relationships or meaning to reduce crossings."
+  }
+}

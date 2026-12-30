@@ -1,0 +1,1913 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "startedAt": "2026-12-29T19:05:58.177Z",
+  "specification": {
+    "path": "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/architecture-proxy-tenants-20261229-185200/candidate.json",
+    "sha256": "09ba6d49cda360f50ef9304fbadcb759e832eddb04b88d4b2b094335260dfa8b",
+    "bytes": 4101
+  },
+  "artifact": {
+    "path": "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/architecture-proxy-tenants-20261229-185200/proxy-tenants.html",
+    "sha256": "8223b2a93bac8df7b0345406a43d9d2c9efd5d88434c43607cb19b95ab38446f",
+    "bytes": 891859
+  },
+  "stages": {
+    "validate": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": null,
+      "execution": "embedded-in-deliver",
+      "command": [
+        "/Users/aisoft/.nvm/versions/node/v24.21.0/bin/node",
+        "/Users/aisoft/.agents/skills/archify/bin/archify.mjs",
+        "deliver",
+        "architecture",
+        "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/architecture-proxy-tenants-20261229-185200/candidate.json",
+        "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/architecture-proxy-tenants-20261229-185200/proxy-tenants.html",
+        "--quality",
+        "showcase",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "validate",
+        "specification": {
+          "sha256": "09ba6d49cda360f50ef9304fbadcb759e832eddb04b88d4b2b094335260dfa8b",
+          "bytes": 4101
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        }
+      }
+    },
+    "deliver": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 574,
+      "command": [
+        "/Users/aisoft/.nvm/versions/node/v24.21.0/bin/node",
+        "/Users/aisoft/.agents/skills/archify/bin/archify.mjs",
+        "deliver",
+        "architecture",
+        "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/architecture-proxy-tenants-20261229-185200/candidate.json",
+        "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/architecture-proxy-tenants-20261229-185200/proxy-tenants.html",
+        "--quality",
+        "showcase",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "receiptId": "7c4bca1f-35db-43ac-9789-71eb1fe36355",
+        "ok": true,
+        "command": "deliver",
+        "type": "architecture",
+        "input": "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/architecture-proxy-tenants-20261229-185200/candidate.json",
+        "output": "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/architecture-proxy-tenants-20261229-185200/proxy-tenants.html",
+        "specification": {
+          "sha256": "09ba6d49cda360f50ef9304fbadcb759e832eddb04b88d4b2b094335260dfa8b",
+          "bytes": 4101
+        },
+        "artifact": {
+          "sha256": "8223b2a93bac8df7b0345406a43d9d2c9efd5d88434c43607cb19b95ab38446f",
+          "bytes": 891859
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        },
+        "diagnostics": [
+          {
+            "code": "architecture/outline-run",
+            "severity": "warning",
+            "subject": {
+              "diagramType": "architecture",
+              "collection": "connections",
+              "index": 1,
+              "from": "staff-phone",
+              "to": "whatsapp",
+              "path": "/connections/1"
+            },
+            "message": "The \"scan QR\" line runs 14 px from the bottom edge of \"proxy service — our compose\" for 570 px.",
+            "evidence": {
+              "runs": [
+                {
+                  "frameLabel": "proxy service — our compose",
+                  "frameKind": "region",
+                  "frameIndex": 0,
+                  "side": "bottom",
+                  "segmentIndex": 2,
+                  "distancePx": 14,
+                  "overlapLengthPx": 570
+                }
+              ],
+              "thresholdPx": 24,
+              "minimumOverlapPx": 12
+            },
+            "supportedFixes": [
+              "If the line is hard to follow, leave more space between the cards you can move."
+            ]
+          },
+          {
+            "code": "architecture/outline-run",
+            "severity": "warning",
+            "subject": {
+              "diagramType": "architecture",
+              "collection": "connections",
+              "index": 2,
+              "from": "whatsapp",
+              "to": "wa-gateway",
+              "path": "/connections/2"
+            },
+            "message": "The \"pairing\" line runs 3 px from the right edge of \"Gateway MySQL\" for 59 px (closest of 2 runs).",
+            "evidence": {
+              "runs": [
+                {
+                  "componentId": "wa-db",
+                  "side": "right",
+                  "segmentIndex": 2,
+                  "distancePx": 3,
+                  "overlapLengthPx": 59
+                },
+                {
+                  "frameLabel": "WA-AKG gateway stack — upstream",
+                  "frameKind": "region",
+                  "frameIndex": 1,
+                  "side": "right",
+                  "segmentIndex": 2,
+                  "distancePx": 15,
+                  "overlapLengthPx": 135
+                }
+              ],
+              "thresholdPx": 24,
+              "minimumOverlapPx": 12
+            },
+            "supportedFixes": [
+              "If the line is hard to follow, leave more space between the cards you can move."
+            ]
+          },
+          {
+            "code": "architecture/outline-run",
+            "severity": "warning",
+            "subject": {
+              "diagramType": "architecture",
+              "collection": "connections",
+              "index": 5,
+              "from": "proxy-api",
+              "to": "tenant-app",
+              "path": "/connections/5"
+            },
+            "message": "The \"id or error\" line runs 24 px from the bottom edge of \"Proxy API\" for 71.5 px (closest of 2 runs).",
+            "evidence": {
+              "runs": [
+                {
+                  "componentId": "proxy-api",
+                  "side": "bottom",
+                  "segmentIndex": 1,
+                  "distancePx": 24,
+                  "overlapLengthPx": 71.48000000000002
+                },
+                {
+                  "componentId": "staff-phone",
+                  "side": "bottom",
+                  "segmentIndex": 1,
+                  "distancePx": 24,
+                  "overlapLengthPx": 71
+                }
+              ],
+              "thresholdPx": 24,
+              "minimumOverlapPx": 12
+            },
+            "supportedFixes": [
+              "If the line is hard to follow, leave more space between the cards you can move."
+            ]
+          },
+          {
+            "code": "architecture/outline-run",
+            "severity": "warning",
+            "subject": {
+              "diagramType": "architecture",
+              "collection": "connections",
+              "index": 9,
+              "from": "watcher",
+              "to": "wa-gateway",
+              "path": "/connections/9"
+            },
+            "message": "The \"poll GET /sessions\" line runs 8 px from the left edge of \"WA-AKG gateway stack — upstream\" for 150 px (closest of 3 runs).",
+            "evidence": {
+              "runs": [
+                {
+                  "frameLabel": "WA-AKG gateway stack — upstream",
+                  "frameKind": "region",
+                  "frameIndex": 1,
+                  "side": "left",
+                  "segmentIndex": 2,
+                  "distancePx": 8,
+                  "overlapLengthPx": 150
+                },
+                {
+                  "componentId": "wa-gateway",
+                  "side": "bottom",
+                  "segmentIndex": 3,
+                  "distancePx": 24,
+                  "overlapLengthPx": 88
+                },
+                {
+                  "componentId": "watcher",
+                  "side": "top",
+                  "segmentIndex": 1,
+                  "distancePx": 24,
+                  "overlapLengthPx": 82.48000000000002
+                }
+              ],
+              "thresholdPx": 24,
+              "minimumOverlapPx": 12
+            },
+            "supportedFixes": [
+              "If the line is hard to follow, leave more space between the cards you can move."
+            ]
+          },
+          {
+            "code": "architecture/outline-run",
+            "severity": "warning",
+            "subject": {
+              "diagramType": "architecture",
+              "collection": "connections",
+              "index": 10,
+              "from": "watcher",
+              "to": "gateway-client",
+              "path": "/connections/10"
+            },
+            "message": "The \"restart on DOWN\" line runs 5 px from the left edge of \"Proxy SQLite\" for 60 px (closest of 2 runs).",
+            "evidence": {
+              "runs": [
+                {
+                  "componentId": "proxy-db",
+                  "side": "left",
+                  "segmentIndex": 2,
+                  "distancePx": 5,
+                  "overlapLengthPx": 60
+                },
+                {
+                  "componentId": "gateway-client",
+                  "side": "bottom",
+                  "segmentIndex": 3,
+                  "distancePx": 24,
+                  "overlapLengthPx": 110
+                }
+              ],
+              "thresholdPx": 24,
+              "minimumOverlapPx": 12
+            },
+            "supportedFixes": [
+              "If the line is hard to follow, leave more space between the cards you can move."
+            ]
+          },
+          {
+            "code": "architecture/outline-run",
+            "severity": "warning",
+            "subject": {
+              "diagramType": "architecture",
+              "collection": "connections",
+              "index": 13,
+              "from": "wa-gateway",
+              "to": "proxy-api",
+              "path": "/connections/13"
+            },
+            "message": "The \"webhook events\" line runs 24 px from the top edge of \"Proxy SQLite\" for 210 px.",
+            "evidence": {
+              "runs": [
+                {
+                  "componentId": "proxy-db",
+                  "side": "top",
+                  "segmentIndex": 1,
+                  "distancePx": 24,
+                  "overlapLengthPx": 210
+                }
+              ],
+              "thresholdPx": 24,
+              "minimumOverlapPx": 12
+            },
+            "supportedFixes": [
+              "If the line is hard to follow, leave more space between the cards you can move."
+            ]
+          },
+          {
+            "code": "architecture/outline-run",
+            "severity": "warning",
+            "subject": {
+              "diagramType": "architecture",
+              "collection": "connections",
+              "index": 14,
+              "from": "proxy-api",
+              "to": "tenant-app",
+              "path": "/connections/14"
+            },
+            "message": "The \"POST callbacks\" line runs 24 px from the right edge of \"Staff Phone\" for 39 px.",
+            "evidence": {
+              "runs": [
+                {
+                  "componentId": "staff-phone",
+                  "side": "right",
+                  "segmentIndex": 1,
+                  "distancePx": 24,
+                  "overlapLengthPx": 39
+                }
+              ],
+              "thresholdPx": 24,
+              "minimumOverlapPx": 12
+            },
+            "supportedFixes": [
+              "If the line is hard to follow, leave more space between the cards you can move."
+            ]
+          },
+          {
+            "code": "architecture/outline-run",
+            "severity": "warning",
+            "subject": {
+              "diagramType": "architecture",
+              "collection": "connections",
+              "index": 15,
+              "from": "tenant-app",
+              "to": "proxy-api",
+              "path": "/connections/15"
+            },
+            "message": "The \"fetch media\" line runs 14 px from the left edge of \"proxy service — our compose\" for 43 px.",
+            "evidence": {
+              "runs": [
+                {
+                  "frameLabel": "proxy service — our compose",
+                  "frameKind": "region",
+                  "frameIndex": 0,
+                  "side": "left",
+                  "segmentIndex": 1,
+                  "distancePx": 14,
+                  "overlapLengthPx": 43
+                }
+              ],
+              "thresholdPx": 24,
+              "minimumOverlapPx": 12
+            },
+            "supportedFixes": [
+              "If the line is hard to follow, leave more space between the cards you can move."
+            ]
+          }
+        ],
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      },
+      "stderr": "archify: The \"scan QR\" line runs 14 px from the bottom edge of \"proxy service — our compose\" for 570 px.\narchify: The \"pairing\" line runs 3 px from the right edge of \"Gateway MySQL\" for 59 px (closest of 2 runs).\narchify: The \"id or error\" line runs 24 px from the bottom edge of \"Proxy API\" for 71.5 px (closest of 2 runs).\narchify: The \"poll GET /sessions\" line runs 8 px from the left edge of \"WA-AKG gateway stack — upstream\" for 150 px (closest of 3 runs).\narchify: The \"restart on DOWN\" line runs 5 px from the left edge of \"Proxy SQLite\" for 60 px (closest of 2 runs).\narchify: The \"webhook events\" line runs 24 px from the top edge of \"Proxy SQLite\" for 210 px.\narchify: The \"POST callbacks\" line runs 24 px from the right edge of \"Staff Phone\" for 39 px.\narchify: The \"fetch media\" line runs 14 px from the left edge of \"proxy service — our compose\" for 43 px."
+    },
+    "check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 130,
+      "command": [
+        "/Users/aisoft/.nvm/versions/node/v24.21.0/bin/node",
+        "/Users/aisoft/.agents/skills/archify/bin/archify.mjs",
+        "check",
+        "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/architecture-proxy-tenants-20261229-185200/proxy-tenants.html",
+        "--require-provenance"
+      ],
+      "receipt": {
+        "ok": true,
+        "file": "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/architecture-proxy-tenants-20261229-185200/proxy-tenants.html",
+        "artifact": {
+          "sha256": "8223b2a93bac8df7b0345406a43d9d2c9efd5d88434c43607cb19b95ab38446f",
+          "bytes": 891859
+        },
+        "checks": [
+          {
+            "name": "single_svg",
+            "ok": true,
+            "details": [
+              "found 1 <svg> block(s)"
+            ]
+          },
+          {
+            "name": "finite_svg",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "orthogonal_arrows",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "label_route_clearance",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_crossings",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_corridors",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "container_border_runs",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "route_rhythm",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "legend_clearance",
+            "ok": true,
+            "details": []
+          }
+        ],
+        "composition": {
+          "schemaVersion": 1,
+          "profile": "showcase",
+          "status": "pass",
+          "summary": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "metrics": {
+            "properCrossings": 0,
+            "resolvedCrossovers": 9,
+            "ambiguousCorridors": 0,
+            "arrowheadCollisions": 0,
+            "containerBorderRuns": 0,
+            "labelRouteClearanceIssues": 0,
+            "labelCanvasOverflowIssues": 0,
+            "minLabelRouteClearance": 5,
+            "desktopReadabilityIssues": 0,
+            "viewportHeightIssues": 0,
+            "minProjectedNodeTextPx": 10.000000000000002,
+            "maxBends": 4,
+            "routesOverSuggestedBends": 5,
+            "maxStretch": 1.179,
+            "routesOverSuggestedStretch": 0,
+            "minSegmentPx": 24,
+            "minInteriorSegmentPx": 28,
+            "shortSegmentCount": 0,
+            "shortEndpointSegmentCount": 0,
+            "shortInteriorSegmentCount": 0,
+            "microSegmentCount": 0
+          },
+          "suggestedLimits": {
+            "bendsPerRelationship": 2,
+            "stretch": 1.35,
+            "segmentPx": 16,
+            "microSegmentPx": 8
+          },
+          "routeReview": {
+            "crossings": [
+              {
+                "left": {
+                  "from": "tenant-app",
+                  "to": "proxy-api",
+                  "label": "send + Bearer",
+                  "collectionIndex": 4,
+                  "artifactIndex": 5
+                },
+                "right": {
+                  "from": "proxy-api",
+                  "to": "tenant-app",
+                  "label": "id or error",
+                  "collectionIndex": 5,
+                  "artifactIndex": 6
+                },
+                "point": [
+                  422,
+                  344
+                ],
+                "sharedNode": "tenant-app"
+              },
+              {
+                "left": {
+                  "from": "tenant-app",
+                  "to": "proxy-api",
+                  "label": "send + Bearer",
+                  "collectionIndex": 4,
+                  "artifactIndex": 5
+                },
+                "right": {
+                  "from": "proxy-api",
+                  "to": "tenant-app",
+                  "label": "POST callbacks",
+                  "collectionIndex": 14,
+                  "artifactIndex": 15
+                },
+                "point": [
+                  290,
+                  386
+                ],
+                "sharedNode": "tenant-app"
+              },
+              {
+                "left": {
+                  "from": "proxy-api",
+                  "to": "tenant-app",
+                  "label": "id or error",
+                  "collectionIndex": 5,
+                  "artifactIndex": 6
+                },
+                "right": {
+                  "from": "proxy-api",
+                  "to": "tenant-app",
+                  "label": "POST callbacks",
+                  "collectionIndex": 14,
+                  "artifactIndex": 15
+                },
+                "point": [
+                  290,
+                  344
+                ],
+                "sharedNode": "proxy-api"
+              },
+              {
+                "left": {
+                  "from": "proxy-api",
+                  "to": "gateway-client",
+                  "label": "translate + forward",
+                  "collectionIndex": 6,
+                  "artifactIndex": 7
+                },
+                "right": {
+                  "from": "watcher",
+                  "to": "gateway-client",
+                  "label": "restart on DOWN",
+                  "collectionIndex": 10,
+                  "artifactIndex": 11
+                },
+                "point": [
+                  733,
+                  192
+                ],
+                "sharedNode": "gateway-client"
+              },
+              {
+                "left": {
+                  "from": "proxy-api",
+                  "to": "proxy-db",
+                  "label": "map + tokens",
+                  "collectionIndex": 7,
+                  "artifactIndex": 8
+                },
+                "right": {
+                  "from": "watcher",
+                  "to": "gateway-client",
+                  "label": "restart on DOWN",
+                  "collectionIndex": 10,
+                  "artifactIndex": 11
+                },
+                "point": [
+                  733,
+                  271
+                ]
+              },
+              {
+                "left": {
+                  "from": "watcher",
+                  "to": "wa-gateway",
+                  "label": "poll GET /sessions",
+                  "collectionIndex": 9,
+                  "artifactIndex": 10
+                },
+                "right": {
+                  "from": "watcher",
+                  "to": "proxy-db",
+                  "label": "record state",
+                  "collectionIndex": 11,
+                  "artifactIndex": 12
+                },
+                "point": [
+                  851,
+                  428
+                ],
+                "sharedNode": "watcher"
+              },
+              {
+                "left": {
+                  "from": "watcher",
+                  "to": "wa-gateway",
+                  "label": "poll GET /sessions",
+                  "collectionIndex": 9,
+                  "artifactIndex": 10
+                },
+                "right": {
+                  "from": "wa-gateway",
+                  "to": "proxy-api",
+                  "label": "webhook events",
+                  "collectionIndex": 13,
+                  "artifactIndex": 14
+                },
+                "point": [
+                  1096,
+                  220
+                ],
+                "sharedNode": "wa-gateway"
+              },
+              {
+                "left": {
+                  "from": "watcher",
+                  "to": "gateway-client",
+                  "label": "restart on DOWN",
+                  "collectionIndex": 10,
+                  "artifactIndex": 11
+                },
+                "right": {
+                  "from": "wa-gateway",
+                  "to": "proxy-api",
+                  "label": "webhook events",
+                  "collectionIndex": 13,
+                  "artifactIndex": 14
+                },
+                "point": [
+                  733,
+                  220
+                ]
+              },
+              {
+                "left": {
+                  "from": "watcher",
+                  "to": "gateway-client",
+                  "label": "restart on DOWN",
+                  "collectionIndex": 10,
+                  "artifactIndex": 11
+                },
+                "right": {
+                  "from": "tenant-app",
+                  "to": "proxy-api",
+                  "label": "fetch media",
+                  "collectionIndex": 15,
+                  "artifactIndex": 16
+                },
+                "point": [
+                  508,
+                  423
+                ]
+              }
+            ],
+            "crowdedSides": [
+              {
+                "node": "tenant-app",
+                "label": "Tenant App",
+                "side": "right",
+                "relationships": 5,
+                "sidePx": 76,
+                "neededPx": 88
+              }
+            ],
+            "detours": [
+              {
+                "relationship": {
+                  "from": "staff-phone",
+                  "to": "whatsapp",
+                  "label": "scan QR",
+                  "collectionIndex": 1,
+                  "artifactIndex": 2
+                },
+                "bends": 3,
+                "stretch": 1.095
+              },
+              {
+                "relationship": {
+                  "from": "whatsapp",
+                  "to": "wa-gateway",
+                  "label": "pairing",
+                  "collectionIndex": 2,
+                  "artifactIndex": 3
+                },
+                "bends": 4,
+                "stretch": 1.179,
+                "directCorridorBlockers": [
+                  {
+                    "id": "wa-db",
+                    "label": "Gateway MySQL",
+                    "box": [
+                      1122,
+                      244,
+                      226,
+                      76
+                    ]
+                  }
+                ]
+              },
+              {
+                "relationship": {
+                  "from": "watcher",
+                  "to": "wa-gateway",
+                  "label": "poll GET /sessions",
+                  "collectionIndex": 9,
+                  "artifactIndex": 10
+                },
+                "bends": 4,
+                "stretch": 1
+              },
+              {
+                "relationship": {
+                  "from": "watcher",
+                  "to": "gateway-client",
+                  "label": "restart on DOWN",
+                  "collectionIndex": 10,
+                  "artifactIndex": 11
+                },
+                "bends": 4,
+                "stretch": 1
+              },
+              {
+                "relationship": {
+                  "from": "tenant-app",
+                  "to": "proxy-api",
+                  "label": "fetch media",
+                  "collectionIndex": 15,
+                  "artifactIndex": 16
+                },
+                "bends": 3,
+                "stretch": 1
+              }
+            ]
+          },
+          "leadingSpace": {
+            "measured": true,
+            "emptyTopPx": 26,
+            "emptyTopRatio": 0.043,
+            "occupiedTop": 26,
+            "viewBoxTop": 0,
+            "canvasHeight": 604,
+            "typicalNodeHeight": 76,
+            "reviewSuggested": false
+          },
+          "desktopReadability": {
+            "budgetBasis": "recognized-declared-wide",
+            "readerContract": "declared-wide-v1",
+            "availableDiagramWidth": 1254.7826086956522,
+            "actualBudgetPx": 1254.7826086956522,
+            "actualReaderWidth": 1284.7826086956522,
+            "desiredReaderWidth": 1284.7826086956522,
+            "viewportCap": 1376,
+            "limit": "source-size",
+            "requestedTargetPx": 10,
+            "requestedTargetMet": true,
+            "hardFloorPx": 6,
+            "hardFloorMet": true,
+            "minimumOwner": {
+              "kind": "node",
+              "id": "tenant-staff"
+            },
+            "minimumSourceTextPx": 11.5,
+            "minimumProjectedTextPx": 10.000000000000002,
+            "semanticTextCount": 41
+          },
+          "issues": [
+            {
+              "severity": "info",
+              "code": "composition/label-route-ownership",
+              "label": "id or error",
+              "labelRelationship": {
+                "from": "proxy-api",
+                "to": "tenant-app",
+                "label": "id or error",
+                "collectionIndex": 5,
+                "artifactIndex": 6
+              },
+              "otherRelationship": {
+                "from": "proxy-api",
+                "to": "tenant-app",
+                "label": "POST callbacks",
+                "collectionIndex": 14,
+                "artifactIndex": 15
+              },
+              "ownClearance": 10,
+              "otherClearance": 6,
+              "labelRect": {
+                "x": 296,
+                "y": 312,
+                "width": 80,
+                "height": 22
+              },
+              "detail": "Label \"id or error\" is closer to relationship \"proxy-api\" -> \"tenant-app\" than to its own route."
+            },
+            {
+              "severity": "info",
+              "code": "composition/label-route-ownership",
+              "label": "map + tokens",
+              "labelRelationship": {
+                "from": "proxy-api",
+                "to": "proxy-db",
+                "label": "map + tokens",
+                "collectionIndex": 7,
+                "artifactIndex": 8
+              },
+              "otherRelationship": {
+                "from": "watcher",
+                "to": "gateway-client",
+                "label": "restart on DOWN",
+                "collectionIndex": 10,
+                "artifactIndex": 11
+              },
+              "ownClearance": 10,
+              "otherClearance": 5,
+              "labelRect": {
+                "x": 642,
+                "y": 239,
+                "width": 86,
+                "height": 22
+              },
+              "detail": "Label \"map + tokens\" is closer to relationship \"watcher\" -> \"gateway-client\" than to its own route."
+            }
+          ]
+        },
+        "provenance": "current",
+        "deliveryReceiptId": "7c4bca1f-35db-43ac-9789-71eb1fe36355"
+      }
+    },
+    "browser-check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 2234,
+      "command": [
+        "/Users/aisoft/.nvm/versions/node/v24.21.0/bin/node",
+        "/Users/aisoft/.agents/skills/archify/bin/archify.mjs",
+        "browser-check",
+        "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/architecture-proxy-tenants-20261229-185200/proxy-tenants.html",
+        "--json",
+        "--require-provenance",
+        "--out-dir",
+        "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/architecture-proxy-tenants-20261229-185200/review-4"
+      ],
+      "execution": "in-process",
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "browser-check",
+        "evidenceKind": "automated-browser",
+        "status": "pass",
+        "visualReview": "not-requested",
+        "provenance": "current",
+        "deliveryReceiptId": "7c4bca1f-35db-43ac-9789-71eb1fe36355",
+        "artifact": {
+          "path": "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/architecture-proxy-tenants-20261229-185200/proxy-tenants.html",
+          "sha256": "8223b2a93bac8df7b0345406a43d9d2c9efd5d88434c43607cb19b95ab38446f",
+          "bytes": 891859
+        },
+        "state": {
+          "detail": "read",
+          "motion": "still"
+        },
+        "chrome": {
+          "status": "available",
+          "executable": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+        },
+        "diagnostics": [],
+        "containment": {
+          "status": "pass",
+          "policy": "fit-or-reader-declared-readable-vertical-scroll",
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900,
+              "theme": "light",
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scrollWidth": 1440,
+              "scrollHeight": 900,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "intrinsic-height",
+              "diagramType": "architecture",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1376,
+              "diagramWidth": 1346,
+              "pageComposition": {
+                "bodyPaddingPx": 12,
+                "headerPx": 52,
+                "diagramChromePx": 78,
+                "svgPx": 563,
+                "cardsPx": 0,
+                "viewBoxHeight": 604
+              },
+              "viewBoxWidth": 1443,
+              "minimumProjectedNodeTextPx": 10.726957726957727,
+              "minimumProjectedNonEdgeTextPx": 10.726957726957727,
+              "minimumProjectedEdgeTextPx": 10.726957726957727,
+              "minimumProjectedNodeText": "pairs own number",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "tenant-staff"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1600,
+              "height": 1000,
+              "theme": "light",
+              "innerWidth": 1600,
+              "innerHeight": 1000,
+              "scrollWidth": 1600,
+              "scrollHeight": 1000,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "intrinsic-height",
+              "diagramType": "architecture",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1536,
+              "diagramWidth": 1506,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 60,
+                "diagramChromePx": 84,
+                "svgPx": 630,
+                "cardsPx": 0,
+                "viewBoxHeight": 604
+              },
+              "viewBoxWidth": 1443,
+              "minimumProjectedNodeTextPx": 11.5,
+              "minimumProjectedNonEdgeTextPx": 11.5,
+              "minimumProjectedEdgeTextPx": 11.5,
+              "minimumProjectedNodeText": "pairs own number",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "tenant-staff"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "theme": "light",
+              "innerWidth": 1920,
+              "innerHeight": 1080,
+              "scrollWidth": 1920,
+              "scrollHeight": 1080,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "intrinsic-height",
+              "diagramType": "architecture",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1856,
+              "diagramWidth": 1826,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 60,
+                "diagramChromePx": 84,
+                "svgPx": 764,
+                "cardsPx": 0,
+                "viewBoxHeight": 604
+              },
+              "viewBoxWidth": 1443,
+              "minimumProjectedNodeTextPx": 11.5,
+              "minimumProjectedNonEdgeTextPx": 11.5,
+              "minimumProjectedEdgeTextPx": 11.5,
+              "minimumProjectedNodeText": "pairs own number",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "tenant-staff"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "theme": "light",
+              "innerWidth": 2048,
+              "innerHeight": 1320,
+              "scrollWidth": 2048,
+              "scrollHeight": 1320,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "intrinsic-height",
+              "diagramType": "architecture",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1920,
+              "diagramWidth": 1870,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 68,
+                "diagramChromePx": 94,
+                "svgPx": 783,
+                "cardsPx": 0,
+                "viewBoxHeight": 604
+              },
+              "viewBoxWidth": 1443,
+              "minimumProjectedNodeTextPx": 11.5,
+              "minimumProjectedNonEdgeTextPx": 11.5,
+              "minimumProjectedEdgeTextPx": 11.5,
+              "minimumProjectedNodeText": "pairs own number",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "tenant-staff"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 44,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            }
+          ]
+        },
+        "themeStates": {
+          "status": "pass",
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900,
+              "requestedTheme": "light",
+              "resolvedTheme": "light",
+              "ok": true
+            },
+            {
+              "width": 1600,
+              "height": 1000,
+              "requestedTheme": "light",
+              "resolvedTheme": "light",
+              "ok": true
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "requestedTheme": "light",
+              "resolvedTheme": "light",
+              "ok": true
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "requestedTheme": "light",
+              "resolvedTheme": "light",
+              "ok": true
+            },
+            {
+              "width": 1440,
+              "height": 900,
+              "requestedTheme": "dark",
+              "resolvedTheme": "dark",
+              "ok": true
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "requestedTheme": "dark",
+              "resolvedTheme": "dark",
+              "ok": true
+            }
+          ]
+        },
+        "readability": {
+          "status": "pass",
+          "minimumProjectedNodeTextPx": 6,
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900,
+              "theme": "light",
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scrollWidth": 1440,
+              "scrollHeight": 900,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "intrinsic-height",
+              "diagramType": "architecture",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1376,
+              "diagramWidth": 1346,
+              "pageComposition": {
+                "bodyPaddingPx": 12,
+                "headerPx": 52,
+                "diagramChromePx": 78,
+                "svgPx": 563,
+                "cardsPx": 0,
+                "viewBoxHeight": 604
+              },
+              "viewBoxWidth": 1443,
+              "minimumProjectedNodeTextPx": 10.726957726957727,
+              "minimumProjectedNonEdgeTextPx": 10.726957726957727,
+              "minimumProjectedEdgeTextPx": 10.726957726957727,
+              "minimumProjectedNodeText": "pairs own number",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "tenant-staff"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1600,
+              "height": 1000,
+              "theme": "light",
+              "innerWidth": 1600,
+              "innerHeight": 1000,
+              "scrollWidth": 1600,
+              "scrollHeight": 1000,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "intrinsic-height",
+              "diagramType": "architecture",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1536,
+              "diagramWidth": 1506,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 60,
+                "diagramChromePx": 84,
+                "svgPx": 630,
+                "cardsPx": 0,
+                "viewBoxHeight": 604
+              },
+              "viewBoxWidth": 1443,
+              "minimumProjectedNodeTextPx": 11.5,
+              "minimumProjectedNonEdgeTextPx": 11.5,
+              "minimumProjectedEdgeTextPx": 11.5,
+              "minimumProjectedNodeText": "pairs own number",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "tenant-staff"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "theme": "light",
+              "innerWidth": 1920,
+              "innerHeight": 1080,
+              "scrollWidth": 1920,
+              "scrollHeight": 1080,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "intrinsic-height",
+              "diagramType": "architecture",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1856,
+              "diagramWidth": 1826,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 60,
+                "diagramChromePx": 84,
+                "svgPx": 764,
+                "cardsPx": 0,
+                "viewBoxHeight": 604
+              },
+              "viewBoxWidth": 1443,
+              "minimumProjectedNodeTextPx": 11.5,
+              "minimumProjectedNonEdgeTextPx": 11.5,
+              "minimumProjectedEdgeTextPx": 11.5,
+              "minimumProjectedNodeText": "pairs own number",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "tenant-staff"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "theme": "light",
+              "innerWidth": 2048,
+              "innerHeight": 1320,
+              "scrollWidth": 2048,
+              "scrollHeight": 1320,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "intrinsic-height",
+              "diagramType": "architecture",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1920,
+              "diagramWidth": 1870,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 68,
+                "diagramChromePx": 94,
+                "svgPx": 783,
+                "cardsPx": 0,
+                "viewBoxHeight": 604
+              },
+              "viewBoxWidth": 1443,
+              "minimumProjectedNodeTextPx": 11.5,
+              "minimumProjectedNonEdgeTextPx": 11.5,
+              "minimumProjectedEdgeTextPx": 11.5,
+              "minimumProjectedNodeText": "pairs own number",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "tenant-staff"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 44,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            }
+          ]
+        },
+        "viewerChrome": {
+          "status": "pass",
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900,
+              "theme": "light",
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scrollWidth": 1440,
+              "scrollHeight": 900,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "intrinsic-height",
+              "diagramType": "architecture",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1376,
+              "diagramWidth": 1346,
+              "pageComposition": {
+                "bodyPaddingPx": 12,
+                "headerPx": 52,
+                "diagramChromePx": 78,
+                "svgPx": 563,
+                "cardsPx": 0,
+                "viewBoxHeight": 604
+              },
+              "viewBoxWidth": 1443,
+              "minimumProjectedNodeTextPx": 10.726957726957727,
+              "minimumProjectedNonEdgeTextPx": 10.726957726957727,
+              "minimumProjectedEdgeTextPx": 10.726957726957727,
+              "minimumProjectedNodeText": "pairs own number",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "tenant-staff"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1600,
+              "height": 1000,
+              "theme": "light",
+              "innerWidth": 1600,
+              "innerHeight": 1000,
+              "scrollWidth": 1600,
+              "scrollHeight": 1000,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "intrinsic-height",
+              "diagramType": "architecture",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1536,
+              "diagramWidth": 1506,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 60,
+                "diagramChromePx": 84,
+                "svgPx": 630,
+                "cardsPx": 0,
+                "viewBoxHeight": 604
+              },
+              "viewBoxWidth": 1443,
+              "minimumProjectedNodeTextPx": 11.5,
+              "minimumProjectedNonEdgeTextPx": 11.5,
+              "minimumProjectedEdgeTextPx": 11.5,
+              "minimumProjectedNodeText": "pairs own number",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "tenant-staff"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "theme": "light",
+              "innerWidth": 1920,
+              "innerHeight": 1080,
+              "scrollWidth": 1920,
+              "scrollHeight": 1080,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "intrinsic-height",
+              "diagramType": "architecture",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1856,
+              "diagramWidth": 1826,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 60,
+                "diagramChromePx": 84,
+                "svgPx": 764,
+                "cardsPx": 0,
+                "viewBoxHeight": 604
+              },
+              "viewBoxWidth": 1443,
+              "minimumProjectedNodeTextPx": 11.5,
+              "minimumProjectedNonEdgeTextPx": 11.5,
+              "minimumProjectedEdgeTextPx": 11.5,
+              "minimumProjectedNodeText": "pairs own number",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "tenant-staff"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "theme": "light",
+              "innerWidth": 2048,
+              "innerHeight": 1320,
+              "scrollWidth": 2048,
+              "scrollHeight": 1320,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "intrinsic-height",
+              "diagramType": "architecture",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1920,
+              "diagramWidth": 1870,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 68,
+                "diagramChromePx": 94,
+                "svgPx": 783,
+                "cardsPx": 0,
+                "viewBoxHeight": 604
+              },
+              "viewBoxWidth": 1443,
+              "minimumProjectedNodeTextPx": 11.5,
+              "minimumProjectedNonEdgeTextPx": 11.5,
+              "minimumProjectedEdgeTextPx": 11.5,
+              "minimumProjectedNodeText": "pairs own number",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "tenant-staff"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 44,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            }
+          ]
+        },
+        "captures": {
+          "status": "not-requested",
+          "screenshots": [],
+          "contactSheet": null
+        },
+        "sidecars": {
+          "directory": "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/architecture-proxy-tenants-20261229-185200/review-4",
+          "receipt": "proxy-tenants.browser-check.json",
+          "files": []
+        }
+      }
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  },
+  "diagnostics": [
+    {
+      "code": "architecture/outline-run",
+      "severity": "warning",
+      "subject": {
+        "diagramType": "architecture",
+        "collection": "connections",
+        "index": 1,
+        "from": "staff-phone",
+        "to": "whatsapp",
+        "path": "/connections/1"
+      },
+      "message": "The \"scan QR\" line runs 14 px from the bottom edge of \"proxy service — our compose\" for 570 px.",
+      "evidence": {
+        "runs": [
+          {
+            "frameLabel": "proxy service — our compose",
+            "frameKind": "region",
+            "frameIndex": 0,
+            "side": "bottom",
+            "segmentIndex": 2,
+            "distancePx": 14,
+            "overlapLengthPx": 570
+          }
+        ],
+        "thresholdPx": 24,
+        "minimumOverlapPx": 12
+      },
+      "supportedFixes": [
+        "If the line is hard to follow, leave more space between the cards you can move."
+      ]
+    },
+    {
+      "code": "architecture/outline-run",
+      "severity": "warning",
+      "subject": {
+        "diagramType": "architecture",
+        "collection": "connections",
+        "index": 2,
+        "from": "whatsapp",
+        "to": "wa-gateway",
+        "path": "/connections/2"
+      },
+      "message": "The \"pairing\" line runs 3 px from the right edge of \"Gateway MySQL\" for 59 px (closest of 2 runs).",
+      "evidence": {
+        "runs": [
+          {
+            "componentId": "wa-db",
+            "side": "right",
+            "segmentIndex": 2,
+            "distancePx": 3,
+            "overlapLengthPx": 59
+          },
+          {
+            "frameLabel": "WA-AKG gateway stack — upstream",
+            "frameKind": "region",
+            "frameIndex": 1,
+            "side": "right",
+            "segmentIndex": 2,
+            "distancePx": 15,
+            "overlapLengthPx": 135
+          }
+        ],
+        "thresholdPx": 24,
+        "minimumOverlapPx": 12
+      },
+      "supportedFixes": [
+        "If the line is hard to follow, leave more space between the cards you can move."
+      ]
+    },
+    {
+      "code": "architecture/outline-run",
+      "severity": "warning",
+      "subject": {
+        "diagramType": "architecture",
+        "collection": "connections",
+        "index": 5,
+        "from": "proxy-api",
+        "to": "tenant-app",
+        "path": "/connections/5"
+      },
+      "message": "The \"id or error\" line runs 24 px from the bottom edge of \"Proxy API\" for 71.5 px (closest of 2 runs).",
+      "evidence": {
+        "runs": [
+          {
+            "componentId": "proxy-api",
+            "side": "bottom",
+            "segmentIndex": 1,
+            "distancePx": 24,
+            "overlapLengthPx": 71.48000000000002
+          },
+          {
+            "componentId": "staff-phone",
+            "side": "bottom",
+            "segmentIndex": 1,
+            "distancePx": 24,
+            "overlapLengthPx": 71
+          }
+        ],
+        "thresholdPx": 24,
+        "minimumOverlapPx": 12
+      },
+      "supportedFixes": [
+        "If the line is hard to follow, leave more space between the cards you can move."
+      ]
+    },
+    {
+      "code": "architecture/outline-run",
+      "severity": "warning",
+      "subject": {
+        "diagramType": "architecture",
+        "collection": "connections",
+        "index": 9,
+        "from": "watcher",
+        "to": "wa-gateway",
+        "path": "/connections/9"
+      },
+      "message": "The \"poll GET /sessions\" line runs 8 px from the left edge of \"WA-AKG gateway stack — upstream\" for 150 px (closest of 3 runs).",
+      "evidence": {
+        "runs": [
+          {
+            "frameLabel": "WA-AKG gateway stack — upstream",
+            "frameKind": "region",
+            "frameIndex": 1,
+            "side": "left",
+            "segmentIndex": 2,
+            "distancePx": 8,
+            "overlapLengthPx": 150
+          },
+          {
+            "componentId": "wa-gateway",
+            "side": "bottom",
+            "segmentIndex": 3,
+            "distancePx": 24,
+            "overlapLengthPx": 88
+          },
+          {
+            "componentId": "watcher",
+            "side": "top",
+            "segmentIndex": 1,
+            "distancePx": 24,
+            "overlapLengthPx": 82.48000000000002
+          }
+        ],
+        "thresholdPx": 24,
+        "minimumOverlapPx": 12
+      },
+      "supportedFixes": [
+        "If the line is hard to follow, leave more space between the cards you can move."
+      ]
+    },
+    {
+      "code": "architecture/outline-run",
+      "severity": "warning",
+      "subject": {
+        "diagramType": "architecture",
+        "collection": "connections",
+        "index": 10,
+        "from": "watcher",
+        "to": "gateway-client",
+        "path": "/connections/10"
+      },
+      "message": "The \"restart on DOWN\" line runs 5 px from the left edge of \"Proxy SQLite\" for 60 px (closest of 2 runs).",
+      "evidence": {
+        "runs": [
+          {
+            "componentId": "proxy-db",
+            "side": "left",
+            "segmentIndex": 2,
+            "distancePx": 5,
+            "overlapLengthPx": 60
+          },
+          {
+            "componentId": "gateway-client",
+            "side": "bottom",
+            "segmentIndex": 3,
+            "distancePx": 24,
+            "overlapLengthPx": 110
+          }
+        ],
+        "thresholdPx": 24,
+        "minimumOverlapPx": 12
+      },
+      "supportedFixes": [
+        "If the line is hard to follow, leave more space between the cards you can move."
+      ]
+    },
+    {
+      "code": "architecture/outline-run",
+      "severity": "warning",
+      "subject": {
+        "diagramType": "architecture",
+        "collection": "connections",
+        "index": 13,
+        "from": "wa-gateway",
+        "to": "proxy-api",
+        "path": "/connections/13"
+      },
+      "message": "The \"webhook events\" line runs 24 px from the top edge of \"Proxy SQLite\" for 210 px.",
+      "evidence": {
+        "runs": [
+          {
+            "componentId": "proxy-db",
+            "side": "top",
+            "segmentIndex": 1,
+            "distancePx": 24,
+            "overlapLengthPx": 210
+          }
+        ],
+        "thresholdPx": 24,
+        "minimumOverlapPx": 12
+      },
+      "supportedFixes": [
+        "If the line is hard to follow, leave more space between the cards you can move."
+      ]
+    },
+    {
+      "code": "architecture/outline-run",
+      "severity": "warning",
+      "subject": {
+        "diagramType": "architecture",
+        "collection": "connections",
+        "index": 14,
+        "from": "proxy-api",
+        "to": "tenant-app",
+        "path": "/connections/14"
+      },
+      "message": "The \"POST callbacks\" line runs 24 px from the right edge of \"Staff Phone\" for 39 px.",
+      "evidence": {
+        "runs": [
+          {
+            "componentId": "staff-phone",
+            "side": "right",
+            "segmentIndex": 1,
+            "distancePx": 24,
+            "overlapLengthPx": 39
+          }
+        ],
+        "thresholdPx": 24,
+        "minimumOverlapPx": 12
+      },
+      "supportedFixes": [
+        "If the line is hard to follow, leave more space between the cards you can move."
+      ]
+    },
+    {
+      "code": "architecture/outline-run",
+      "severity": "warning",
+      "subject": {
+        "diagramType": "architecture",
+        "collection": "connections",
+        "index": 15,
+        "from": "tenant-app",
+        "to": "proxy-api",
+        "path": "/connections/15"
+      },
+      "message": "The \"fetch media\" line runs 14 px from the left edge of \"proxy service — our compose\" for 43 px.",
+      "evidence": {
+        "runs": [
+          {
+            "frameLabel": "proxy service — our compose",
+            "frameKind": "region",
+            "frameIndex": 0,
+            "side": "left",
+            "segmentIndex": 1,
+            "distancePx": 14,
+            "overlapLengthPx": 43
+          }
+        ],
+        "thresholdPx": 24,
+        "minimumOverlapPx": 12
+      },
+      "supportedFixes": [
+        "If the line is hard to follow, leave more space between the cards you can move."
+      ]
+    }
+  ],
+  "evidence": {
+    "receipt": "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/architecture-proxy-tenants-20261229-185200/review-4/proxy-tenants.finalize.json",
+    "summaryReceipt": "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/architecture-proxy-tenants-20261229-185200/review-4/proxy-tenants.finalize-summary.json",
+    "browserCheckReceipt": "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/architecture-proxy-tenants-20261229-185200/review-4/proxy-tenants.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "finishedAt": "2026-12-29T19:06:01.261Z",
+  "durationMs": 3084,
+  "update": {
+    "status": "current",
+    "installedVersion": "3.5.0",
+    "availableVersion": "3.5.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-29T18:50:26.051Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  }
+}

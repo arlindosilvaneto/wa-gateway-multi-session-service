@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "7c4bca1f-35db-43ac-9789-71eb1fe36355",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/architecture-proxy-tenants-20261229-185200/candidate.json",
+  "output": "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/architecture-proxy-tenants-20261229-185200/proxy-tenants.html",
+  "specification": {
+    "sha256": "09ba6d49cda360f50ef9304fbadcb759e832eddb04b88d4b2b094335260dfa8b",
+    "bytes": 4101
+  },
+  "artifact": {
+    "sha256": "8223b2a93bac8df7b0345406a43d9d2c9efd5d88434c43607cb19b95ab38446f",
+    "bytes": 891859
+  }
+}

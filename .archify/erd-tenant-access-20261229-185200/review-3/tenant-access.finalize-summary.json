@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "erd",
+  "quality": "showcase",
+  "specification": {
+    "path": "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/erd-tenant-access-20261229-185200/candidate.json",
+    "sha256": "5e9d671791573702f0b13422881fdc53b95a38030f91ef685fab33f0472c0be2",
+    "bytes": 2482
+  },
+  "artifact": {
+    "path": "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/erd-tenant-access-20261229-185200/tenant-access.html",
+    "sha256": "4005a8d85ec82b7e5f732aadd0fc00ff7eb5114fcbe14644fa2d37e7fc854a6e",
+    "bytes": 860084
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/erd-tenant-access-20261229-185200/review-3/tenant-access.finalize.json",
+    "summaryReceipt": "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/erd-tenant-access-20261229-185200/review-3/tenant-access.finalize-summary.json",
+    "browserCheckReceipt": "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/erd-tenant-access-20261229-185200/review-3/tenant-access.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.5.0",
+    "availableVersion": "3.5.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-29T18:50:26.051Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 1435,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

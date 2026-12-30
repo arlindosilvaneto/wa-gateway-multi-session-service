@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "fea1d457-eb2e-4b7c-8c17-b85210d8d523",
+  "status": "current",
+  "command": "deliver",
+  "type": "sequence",
+  "input": "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/sequence-tenant-pairing-20261229-185200/candidate.json",
+  "output": "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/sequence-tenant-pairing-20261229-185200/tenant-pairing.html",
+  "specification": {
+    "sha256": "faffc77eb2d12dcf0ae545e920aa61b92b7bc248b7e6a2dc97494bbe96b9bcd8",
+    "bytes": 7736
+  },
+  "artifact": {
+    "sha256": "58cf8122abb0de141f243052a359750234c3945e2eae5ad6b12d1f5aaa90da05",
+    "bytes": 886083
+  }
+}

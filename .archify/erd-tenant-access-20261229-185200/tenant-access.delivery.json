@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "d621c984-bf4f-488a-8ec9-553aec466772",
+  "status": "current",
+  "command": "deliver",
+  "type": "erd",
+  "input": "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/erd-tenant-access-20261229-185200/candidate.json",
+  "output": "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/erd-tenant-access-20261229-185200/tenant-access.html",
+  "specification": {
+    "sha256": "5e9d671791573702f0b13422881fdc53b95a38030f91ef685fab33f0472c0be2",
+    "bytes": 2482
+  },
+  "artifact": {
+    "sha256": "4005a8d85ec82b7e5f732aadd0fc00ff7eb5114fcbe14644fa2d37e7fc854a6e",
+    "bytes": 860084
+  }
+}

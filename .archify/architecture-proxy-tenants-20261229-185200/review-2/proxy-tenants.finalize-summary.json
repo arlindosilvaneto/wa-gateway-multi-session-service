@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/architecture-proxy-tenants-20261229-185200/candidate.json",
+    "sha256": "7d769f842118f61367b23bd76695577d951f4b5351ab1cfac9cc15909053d8c3",
+    "bytes": 4298
+  },
+  "artifact": {
+    "path": "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/architecture-proxy-tenants-20261229-185200/proxy-tenants.html",
+    "sha256": "7bd2c7540ad8f3ed23355aa7fd079a6e99dc9a6079c0bbf8495a7509ed823459",
+    "bytes": 887890
+  },
+  "gates": {
+    "validate": "fail",
+    "deliver": "not-run",
+    "check": "not-run",
+    "browser-check": "not-run"
+  },
+  "failedStage": "validate",
+  "diagnostics": [
+    {
+      "code": "architecture/connection-label-overlap",
+      "severity": "error",
+      "message": "Label \"stream bytes\" overlaps component \"watcher\". Adjust labelDx/labelDy/labelSegment or set labelAt.\n  label rect: [592, 440, 86, 22]\n  component \"watcher\" rect: [406, 452, 226, 76]\n  Suggested fix: move the label to an open area with labelAt and revalidate, shorten the label, move the component, or enlarge meta.viewBox",
+      "subject": {
+        "diagramType": "architecture",
+        "collection": "connections",
+        "index": 16,
+        "from": "media-relay",
+        "to": "tenant-app",
+        "path": "/connections/16"
+      },
+      "evidence": {
+        "labelRect": {
+          "x": 592,
+          "y": 440,
+          "width": 86,
+          "height": 22
+        },
+        "obstacle": {
+          "id": "watcher",
+          "type": "backend",
+          "label": "Session Watcher",
+          "x": 406,
+          "y": 452,
+          "width": 226,
+          "height": 76,
+          "row": 2,
+          "col": 1
+        }
+      }
+    },
+    {
+      "code": "composition/label-route-clearance",
+      "severity": "error",
+      "message": "[composition/label-route-clearance] showcase architecture label \"map + tokens\" on connections[7] \"proxy-api\" -> \"proxy-db\" label \"map + tokens\" is 0px from connections[10] \"watcher\" -> \"gateway-client\" label \"restart on DOWN\" segment 1 [725, 490] -> [725, 212] (label rect [642, 247, 86, 22]; minimum 4px) — adjust labelAt, labelDx, labelDy, or labelSegment; otherwise adjust the other relationship route/via/channel.",
+      "subject": {
+        "diagramType": "architecture",
+        "collection": "connections",
+        "index": 7,
+        "from": "proxy-api",
+        "to": "proxy-db"
+      },
+      "evidence": {
+        "label": "map + tokens",
+        "otherRelationship": {
+          "diagramType": "architecture",
+          "collection": "connections",
+          "index": 10,
+          "from": "watcher",
+          "to": "gateway-client"
+        },
+        "segmentIndex": 1,
+        "clearancePx": 0,
+        "minimumPx": 4,
+        "labelRect": {
+          "relation": {
+            "from": "proxy-api",
+            "label": "map + tokens",
+            "to": "proxy-db",
+            "variant": "emphasis"
+          },
+          "relationIndex": 7,
+          "label": "map + tokens",
+          "x": 642,
+          "y": 247,
+          "width": 86,
+          "height": 22,
+          "lx": 685,
+          "ly": 261,
+          "parts": null
+        },
+        "from": [
+          725,
+          490
+        ],
+        "to": [
+          725,
+          212
+        ]
+      },
+      "supportedFixes": [
+        "adjust labelAt, labelDx, labelDy, or labelSegment; otherwise adjust the other relationship route/via/channel"
+      ]
+    }
+  ],
+  "diagnosticSummary": {
+    "total": 2,
+    "shown": 2,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/architecture-proxy-tenants-20261229-185200/review-2/proxy-tenants.finalize.json",
+    "summaryReceipt": "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/architecture-proxy-tenants-20261229-185200/review-2/proxy-tenants.finalize-summary.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.5.0",
+    "availableVersion": "3.5.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-29T18:50:26.051Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 509,
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "nextAction": {
+    "action": "edit-in-place",
+    "candidate": "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/architecture-proxy-tenants-20261229-185200/candidate.json",
+    "constraint": "Preserve unaffected semantics and geometry; apply each diagnostic's supportedFixes, or the fix its message names, and do not replace the whole candidate.",
+    "then": "finalize-once"
+  }
+}

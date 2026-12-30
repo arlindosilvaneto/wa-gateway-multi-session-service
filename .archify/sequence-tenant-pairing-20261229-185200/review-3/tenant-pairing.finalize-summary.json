@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "sequence",
+  "quality": "showcase",
+  "specification": {
+    "path": "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/sequence-tenant-pairing-20261229-185200/candidate.json",
+    "sha256": "56cd4fdf5c2025e1d1f9ea79cbf2aad6331760dc9e2c94ce635666003b20c330",
+    "bytes": 3759
+  },
+  "artifact": {
+    "path": "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/sequence-tenant-pairing-20261229-185200/tenant-pairing.html",
+    "sha256": "887c24d4396cd9f8d35f41672a175858f91e28fc9604dc148e0c4b6d7e8c62ae",
+    "bytes": 859658
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/sequence-tenant-pairing-20261229-185200/review-3/tenant-pairing.finalize.json",
+    "summaryReceipt": "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/sequence-tenant-pairing-20261229-185200/review-3/tenant-pairing.finalize-summary.json",
+    "browserCheckReceipt": "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/sequence-tenant-pairing-20261229-185200/review-3/tenant-pairing.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.5.0",
+    "availableVersion": "3.5.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-29T18:50:26.051Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 2767,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

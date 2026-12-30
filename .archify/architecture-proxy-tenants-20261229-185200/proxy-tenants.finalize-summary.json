@@ -1,0 +1,444 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/architecture-proxy-tenants-20261229-185200/candidate.json",
+    "sha256": "4177aedbdf824e49b2f4303e56da648e9debbbfbc157a87161eab31e9dc368ca",
+    "bytes": 3772
+  },
+  "artifact": {
+    "path": "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/architecture-proxy-tenants-20261229-185200/proxy-tenants.html",
+    "sha256": "7bd2c7540ad8f3ed23355aa7fd079a6e99dc9a6079c0bbf8495a7509ed823459",
+    "bytes": 887890
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [
+    {
+      "code": "architecture/outline-run",
+      "severity": "warning",
+      "message": "The \"scan QR\" line runs 4.1 px from the top edge of \"Session Watcher\" for 210 px (closest of 3 runs).",
+      "subject": {
+        "diagramType": "architecture",
+        "collection": "connections",
+        "index": 1,
+        "from": "staff-phone",
+        "to": "whatsapp",
+        "path": "/connections/1"
+      },
+      "evidence": {
+        "runs": [
+          {
+            "componentId": "watcher",
+            "side": "top",
+            "segmentIndex": 2,
+            "distancePx": 4.125,
+            "overlapLengthPx": 210
+          },
+          {
+            "frameLabel": "proxy service — our compose",
+            "frameKind": "region",
+            "frameIndex": 0,
+            "side": "left",
+            "segmentIndex": 1,
+            "distancePx": 8,
+            "overlapLengthPx": 141.875
+          },
+          {
+            "componentId": "whatsapp",
+            "side": "left",
+            "segmentIndex": 3,
+            "distancePx": 24,
+            "overlapLengthPx": 24
+          }
+        ],
+        "thresholdPx": 24,
+        "minimumOverlapPx": 12
+      },
+      "supportedFixes": [
+        "If the line is hard to follow, leave more space between the cards you can move."
+      ]
+    },
+    {
+      "code": "architecture/outline-run",
+      "severity": "warning",
+      "message": "The \"pairing\" line runs 3 px from the right edge of \"Gateway MySQL\" for 59 px (closest of 2 runs).",
+      "subject": {
+        "diagramType": "architecture",
+        "collection": "connections",
+        "index": 2,
+        "from": "whatsapp",
+        "to": "wa-gateway",
+        "path": "/connections/2"
+      },
+      "evidence": {
+        "runs": [
+          {
+            "componentId": "wa-db",
+            "side": "right",
+            "segmentIndex": 2,
+            "distancePx": 3,
+            "overlapLengthPx": 59
+          },
+          {
+            "frameLabel": "WA-AKG gateway stack — upstream",
+            "frameKind": "region",
+            "frameIndex": 1,
+            "side": "right",
+            "segmentIndex": 2,
+            "distancePx": 15,
+            "overlapLengthPx": 135
+          }
+        ],
+        "thresholdPx": 24,
+        "minimumOverlapPx": 12
+      },
+      "supportedFixes": [
+        "If the line is hard to follow, leave more space between the cards you can move."
+      ]
+    },
+    {
+      "code": "architecture/outline-run",
+      "severity": "warning",
+      "message": "The \"send + Bearer\" line runs 16 px from the top edge of \"Staff Phone\" for 210 px (closest of 2 runs).",
+      "subject": {
+        "diagramType": "architecture",
+        "collection": "connections",
+        "index": 4,
+        "from": "tenant-app",
+        "to": "proxy-api",
+        "path": "/connections/4"
+      },
+      "evidence": {
+        "runs": [
+          {
+            "componentId": "staff-phone",
+            "side": "top",
+            "segmentIndex": 2,
+            "distancePx": 16,
+            "overlapLengthPx": 210
+          },
+          {
+            "componentId": "staff-phone",
+            "side": "left",
+            "segmentIndex": 1,
+            "distancePx": 16,
+            "overlapLengthPx": 60
+          }
+        ],
+        "thresholdPx": 24,
+        "minimumOverlapPx": 12
+      },
+      "supportedFixes": [
+        "If the line is hard to follow, leave more space between the cards you can move."
+      ]
+    },
+    {
+      "code": "architecture/outline-run",
+      "severity": "warning",
+      "message": "The \"poll GET /sessions\" line runs 24 px from the left edge of \"WA-AKG gateway stack — upstream\" for 150 px (closest of 2 runs).",
+      "subject": {
+        "diagramType": "architecture",
+        "collection": "connections",
+        "index": 9,
+        "from": "watcher",
+        "to": "wa-gateway",
+        "path": "/connections/9"
+      },
+      "evidence": {
+        "runs": [
+          {
+            "frameLabel": "WA-AKG gateway stack — upstream",
+            "frameKind": "region",
+            "frameIndex": 1,
+            "side": "left",
+            "segmentIndex": 2,
+            "distancePx": 24,
+            "overlapLengthPx": 150
+          },
+          {
+            "componentId": "wa-gateway",
+            "side": "bottom",
+            "segmentIndex": 3,
+            "distancePx": 24,
+            "overlapLengthPx": 77
+          }
+        ],
+        "thresholdPx": 24,
+        "minimumOverlapPx": 12
+      },
+      "supportedFixes": [
+        "If the line is hard to follow, leave more space between the cards you can move."
+      ]
+    },
+    {
+      "code": "architecture/outline-run",
+      "severity": "warning",
+      "message": "The \"restart on DOWN\" line runs 12 px from the right edge of \"proxy service — our compose\" for 366 px.",
+      "subject": {
+        "diagramType": "architecture",
+        "collection": "connections",
+        "index": 10,
+        "from": "watcher",
+        "to": "gateway-client",
+        "path": "/connections/10"
+      },
+      "evidence": {
+        "runs": [
+          {
+            "frameLabel": "proxy service — our compose",
+            "frameKind": "region",
+            "frameIndex": 0,
+            "side": "right",
+            "segmentIndex": 1,
+            "distancePx": 12,
+            "overlapLengthPx": 366
+          }
+        ],
+        "thresholdPx": 24,
+        "minimumOverlapPx": 12
+      },
+      "supportedFixes": [
+        "If the line is hard to follow, leave more space between the cards you can move."
+      ]
+    }
+  ],
+  "diagnosticSummary": {
+    "total": 5,
+    "shown": 5,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/architecture-proxy-tenants-20261229-185200/proxy-tenants.finalize.json",
+    "summaryReceipt": "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/architecture-proxy-tenants-20261229-185200/proxy-tenants.finalize-summary.json",
+    "browserCheckReceipt": "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/architecture-proxy-tenants-20261229-185200/proxy-tenants.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.5.0",
+    "availableVersion": "3.5.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-29T18:50:26.051Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 2629,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  },
+  "visualReviewRecommendation": {
+    "action": "inspect-route-readability",
+    "signals": {
+      "resolvedCrossovers": 6,
+      "routesOverSuggestedBends": 4
+    },
+    "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
+    "affectedRoutes": {
+      "crossings": [
+        {
+          "left": {
+            "from": "staff-phone",
+            "to": "whatsapp",
+            "label": "scan QR",
+            "collectionIndex": 1,
+            "artifactIndex": 2
+          },
+          "right": {
+            "from": "proxy-api",
+            "to": "tenant-app",
+            "label": "id or error",
+            "collectionIndex": 5,
+            "artifactIndex": 6
+          },
+          "point": [
+            336.0217494138479,
+            282
+          ]
+        },
+        {
+          "left": {
+            "from": "staff-phone",
+            "to": "whatsapp",
+            "label": "scan QR",
+            "collectionIndex": 1,
+            "artifactIndex": 2
+          },
+          "right": {
+            "from": "watcher",
+            "to": "wa-gateway",
+            "label": "poll GET /sessions",
+            "collectionIndex": 9,
+            "artifactIndex": 10
+          },
+          "point": [
+            530,
+            447.875
+          ]
+        },
+        {
+          "left": {
+            "from": "staff-phone",
+            "to": "whatsapp",
+            "label": "scan QR",
+            "collectionIndex": 1,
+            "artifactIndex": 2
+          },
+          "right": {
+            "from": "watcher",
+            "to": "gateway-client",
+            "label": "restart on DOWN",
+            "collectionIndex": 10,
+            "artifactIndex": 11
+          },
+          "point": [
+            994,
+            447.875
+          ]
+        },
+        {
+          "left": {
+            "from": "staff-phone",
+            "to": "whatsapp",
+            "label": "scan QR",
+            "collectionIndex": 1,
+            "artifactIndex": 2
+          },
+          "right": {
+            "from": "watcher",
+            "to": "proxy-db",
+            "label": "record state",
+            "collectionIndex": 11,
+            "artifactIndex": 12
+          },
+          "point": [
+            754,
+            447.875
+          ]
+        },
+        {
+          "left": {
+            "from": "watcher",
+            "to": "wa-gateway",
+            "label": "poll GET /sessions",
+            "collectionIndex": 9,
+            "artifactIndex": 10
+          },
+          "right": {
+            "from": "watcher",
+            "to": "gateway-client",
+            "label": "restart on DOWN",
+            "collectionIndex": 10,
+            "artifactIndex": 11
+          },
+          "point": [
+            994,
+            371.5
+          ],
+          "sharedNode": "watcher"
+        },
+        {
+          "left": {
+            "from": "watcher",
+            "to": "wa-gateway",
+            "label": "poll GET /sessions",
+            "collectionIndex": 9,
+            "artifactIndex": 10
+          },
+          "right": {
+            "from": "watcher",
+            "to": "proxy-db",
+            "label": "record state",
+            "collectionIndex": 11,
+            "artifactIndex": 12
+          },
+          "point": [
+            754,
+            371.5
+          ],
+          "sharedNode": "watcher"
+        }
+      ],
+      "detours": [
+        {
+          "relationship": {
+            "from": "staff-phone",
+            "to": "whatsapp",
+            "label": "scan QR",
+            "collectionIndex": 1,
+            "artifactIndex": 2
+          },
+          "bends": 4,
+          "stretch": 1
+        },
+        {
+          "relationship": {
+            "from": "whatsapp",
+            "to": "wa-gateway",
+            "label": "pairing",
+            "collectionIndex": 2,
+            "artifactIndex": 3
+          },
+          "bends": 4,
+          "stretch": 1.179,
+          "directCorridorBlockers": [
+            {
+              "id": "wa-db",
+              "label": "Gateway MySQL",
+              "box": [
+                1122,
+                244,
+                226,
+                76
+              ]
+            }
+          ]
+        },
+        {
+          "relationship": {
+            "from": "tenant-app",
+            "to": "proxy-api",
+            "label": "send + Bearer",
+            "collectionIndex": 4,
+            "artifactIndex": 5
+          },
+          "bends": 3,
+          "stretch": 1.106
+        },
+        {
+          "relationship": {
+            "from": "watcher",
+            "to": "wa-gateway",
+            "label": "poll GET /sessions",
+            "collectionIndex": 9,
+            "artifactIndex": 10
+          },
+          "bends": 4,
+          "stretch": 1
+        }
+      ],
+      "truncated": false
+    },
+    "hints": [
+      "staff-phone → whatsapp crosses proxy-api → tenant-app. If the arrows are hard to follow, try moving a branch or return to an open lane across the main path.",
+      "staff-phone → whatsapp crosses watcher → wa-gateway. If the arrows are hard to follow, try moving a branch or return to an open lane across the main path.",
+      "staff-phone → whatsapp crosses watcher → gateway-client. If the arrows are hard to follow, try moving a branch or return to an open lane across the main path.",
+      "staff-phone → whatsapp crosses watcher → proxy-db. If the arrows are hard to follow, try moving a branch or return to an open lane across the main path.",
+      "watcher → wa-gateway and watcher → gateway-client cross next to watcher. If the approaches are hard to distinguish, move node wa-gateway or gateway-client so the two reach watcher from different sides.",
+      "watcher → wa-gateway and watcher → proxy-db cross next to watcher. If the approaches are hard to distinguish, move node wa-gateway or proxy-db so the two reach watcher from different sides.",
+      "staff-phone → whatsapp needs 4 bends. If the detour is confusing, move node staff-phone or whatsapp to align their centers on one row or column.",
+      "tenant-app → proxy-api needs 3 bends. If the detour is confusing, move node tenant-app or proxy-api to align their centers on one row or column."
+    ],
+    "repair": "Trace each path to its arrowhead at desktop size. Keep clear paths and user-fixed geometry. Only if a path is hard to follow in an editable draft, try one placement repair from references/architecture-layout-repair.md and rerun finalize."
+  }
+}

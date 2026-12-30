@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "sequence",
+  "quality": "showcase",
+  "specification": {
+    "path": "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/sequence-tenant-pairing-20261229-185200/candidate.json",
+    "sha256": "ce96b2dbe16f12a9b76c48c113fb299ba185889b57008da653dd30fe332e2dd9",
+    "bytes": 3785
+  },
+  "artifact": {
+    "path": "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/sequence-tenant-pairing-20261229-185200/tenant-pairing.html",
+    "sha256": "5f66040972ef06a49e5423179ec905632954493e6c91bf8b1873292464a5be7a",
+    "bytes": 859698
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "fail"
+  },
+  "failedStage": "browser-check",
+  "diagnostics": [
+    {
+      "code": "viewer/primary-label-collision",
+      "severity": "error",
+      "message": "Label \"Self-serve onboard\" spills outside its bounds or overlaps other rendered content.",
+      "subject": {
+        "artifact": "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/sequence-tenant-pairing-20261229-185200/tenant-pairing.html",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "theme": "light"
+        },
+        "diagramType": "sequence"
+      },
+      "evidence": {
+        "label": "Self-serve onboard",
+        "role": "sequence-segment",
+        "owner": "0",
+        "qualityProfile": "showcase",
+        "collisions": [
+          {
+            "line": 1,
+            "coordinateUnit": "svg",
+            "rect": {
+              "left": 62,
+              "top": 129.53,
+              "right": 159.12,
+              "bottom": 141.84
+            },
+            "kind": "overlap",
+            "competitor": "node:staff",
+            "box": {
+              "left": 62,
+              "top": 72,
+              "right": 171,
+              "bottom": 132
+            },
+            "overlapWidth": 97.12,
+            "overlapHeight": 2.47
+          }
+        ]
+      },
+      "supportedFixes": [
+        "shorten the segment caption or adjust its range so the title clears the participant cards, deliver the updated source, and rerun browser-check"
+      ]
+    },
+    {
+      "code": "viewer/primary-label-collision",
+      "severity": "error",
+      "message": "Label \"Self-serve onboard\" spills outside its bounds or overlaps other rendered content.",
+      "subject": {
+        "artifact": "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/sequence-tenant-pairing-20261229-185200/tenant-pairing.html",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "theme": "dark"
+        },
+        "diagramType": "sequence"
+      },
+      "evidence": {
+        "label": "Self-serve onboard",
+        "role": "sequence-segment",
+        "owner": "0",
+        "qualityProfile": "showcase",
+        "collisions": [
+          {
+            "line": 1,
+            "coordinateUnit": "svg",
+            "rect": {
+              "left": 62,
+              "top": 129.53,
+              "right": 159.12,
+              "bottom": 141.84
+            },
+            "kind": "overlap",
+            "competitor": "node:staff",
+            "box": {
+              "left": 62,
+              "top": 72,
+              "right": 171,
+              "bottom": 132
+            },
+            "overlapWidth": 97.12,
+            "overlapHeight": 2.47
+          }
+        ]
+      },
+      "supportedFixes": [
+        "shorten the segment caption or adjust its range so the title clears the participant cards, deliver the updated source, and rerun browser-check"
+      ]
+    }
+  ],
+  "diagnosticSummary": {
+    "total": 2,
+    "shown": 2,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/sequence-tenant-pairing-20261229-185200/tenant-pairing.finalize.json",
+    "summaryReceipt": "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/sequence-tenant-pairing-20261229-185200/tenant-pairing.finalize-summary.json",
+    "browserCheckReceipt": "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/sequence-tenant-pairing-20261229-185200/tenant-pairing.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.5.0",
+    "availableVersion": "3.5.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-29T18:50:26.051Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 2605,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

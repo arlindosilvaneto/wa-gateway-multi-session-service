@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "c2e38e09-e24c-40c7-8e83-ed6308b2e53c",
+  "status": "current",
+  "command": "deliver",
+  "type": "lifecycle",
+  "input": "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/lifecycle-session-health-20261229-185200/candidate.json",
+  "output": "/Users/aisoft/projects/aisoft/wa-gateway-multi-session-service/.archify/lifecycle-session-health-20261229-185200/session-health.html",
+  "specification": {
+    "sha256": "ce147f423b4aa560ef32d6009cb8d41ffaea166d8701f9a04c3b228d727dd98c",
+    "bytes": 2902
+  },
+  "artifact": {
+    "sha256": "ab6b984b681633948a8d29ec6d290207c5387444750fe629d1729e332ec5dd80",
+    "bytes": 865951
+  }
+}

@@ -1,0 +1,106 @@
+# Local deploy: proxy + upstream WA-AKG gateway on one shared network.
+# Usage: cp .env.example .env && docker compose up --build
+# Proxy:    http://localhost:8080  (API /v1, UI /ui, health /v1/health)
+# Gateway:  http://localhost:3000  (upstream dashboard + /api, /docs)
+name: wa-proxy
+
+services:
+  proxy:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: wa-proxy
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8080}:8080"
+    environment:
+      PORT: 8080
+      GATEWAY_BASE_URL: http://wa-gateway:3000/api
+      PROXY_PUBLIC_BASE: ${PROXY_PUBLIC_BASE:-http://proxy:8080}
+      GATEWAY_API_KEY: ${GATEWAY_API_KEY}
+      PROXY_API_KEY: ${PROXY_API_KEY}
+      WATCH_ENABLED: ${WATCH_ENABLED:-true}
+      WATCH_INTERVAL_MS: ${WATCH_INTERVAL_MS:-30000}
+      DATABASE_URL: file:/data/proxy.db
+      MEDIA_MAX_BYTES: ${MEDIA_MAX_BYTES:-16777216}
+      ALLOW_PRIVATE_CALLBACKS: ${ALLOW_PRIVATE_CALLBACKS:-false}
+    volumes:
+      - proxy-data:/data
+    depends_on:
+      wa-gateway:
+        condition: service_healthy
+    networks:
+      - wa-net
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/v1/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  # Upstream gateway, built from a local checkout (external dependency).
+  # Recreate it with: sh scripts/setup-upstream.sh. The checkout carries one
+  # build-only patch vs upstream main (see README §2 and
+  # upstream/wa-akg.Dockerfile.patch): dev dependencies plus the pinned
+  # Prisma 5 CLI and tsx at build time (inherited by the runner), because
+  # upstream's floating `npx prisma` now resolves to Prisma 8, which cannot
+  # build this Prisma 5 project. No runtime code differs.
+  wa-gateway:
+    build:
+      context: ./upstream/wa-akg
+    container_name: wa-akg-app
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: mysql://root:${MYSQL_ROOT_PASSWORD}@wa-db:3306/${MYSQL_DATABASE:-wa_akg}
+      AUTH_SECRET: ${AUTH_SECRET}
+      BASE_URL: ${BASE_URL:-http://localhost:3000}
+      NEXTAUTH_URL: ${NEXTAUTH_URL:-http://localhost:3000}
+      NODE_ENV: production
+      PORT: 3000
+      HOSTNAME: 0.0.0.0
+      BAILEYS_LOG_LEVEL: ${BAILEYS_LOG_LEVEL:-error}
+      TZ: ${TZ:-Asia/Jakarta}
+      ADMIN_EMAIL: ${ADMIN_EMAIL}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+    depends_on:
+      wa-db:
+        condition: service_healthy
+    volumes:
+      - app_data:/app/data
+      - uploads_data:/app/uploads
+    networks:
+      - wa-net
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3000/api/auth/csrf"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+
+  wa-db:
+    image: mysql:8.0
+    container_name: wa-akg-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-wa_akg}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - wa-net
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+networks:
+  wa-net:
+    name: wa-net
+    driver: bridge
+
+volumes:
+  proxy-data:
+  mysql_data:
+  app_data:
+  uploads_data:

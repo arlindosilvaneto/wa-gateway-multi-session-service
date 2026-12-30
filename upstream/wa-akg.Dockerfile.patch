@@ -1,0 +1,23 @@
+diff --git a/Dockerfile b/Dockerfile
+index 847aad0..e2397b4 100644
+--- a/Dockerfile
++++ b/Dockerfile
+@@ -12,7 +12,7 @@ ENV NEXTAUTH_SECRET="build_secret_must_be_at_least_32_characters_long_for_nextjs
+ # Dependency layer — cache-friendly: only rerun when package*.json changes
+ COPY package*.json ./
+ COPY prisma ./prisma/
+-RUN npm ci --legacy-peer-deps && npm cache clean --force
++RUN npm ci --legacy-peer-deps --include=dev && npm cache clean --force
+ 
+ # Source & build
+ COPY . .
+@@ -20,7 +20,8 @@ RUN npx prisma generate && npm run build
+ 
+ # Strip devDeps from node_modules after build
+ # tsx needed at runtime, kept explicitly
+-RUN npm prune --omit=dev && npm install --no-save tsx typescript
++RUN npm prune --omit=dev
++RUN npm install --no-save --include=dev tsx typescript prisma@5.22.0 && npm cache clean --force && test -x node_modules/.bin/tsx && test -x node_modules/.bin/prisma
+ 
+ # Production image
+ FROM node:26-alpine AS runner
